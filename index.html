@@ -77,7 +77,7 @@ input{width:100%;min-height:44px;font-size:16px;padding:8px 10px;border:1px soli
 .seg button small{display:block;font-weight:400;font-size:12px;opacity:.85}
 </style>
 <h2>身分</h2>
-<div class="seg" id="role"><button type="button" data-v="n" aria-pressed="true">一般同仁<small>每天 22 小時・每月扣 2 小時</small></button><button type="button" data-v="c" aria-pressed="false">幹部<small>每天 24 小時・不另扣</small></button></div>
+<div class="seg" id="role"><button type="button" data-v="n" aria-pressed="true">一般同仁<small>每天 22 小時・每月扣 2 小時</small></button><button type="button" data-v="c" aria-pressed="false">幹部<small>每天 20 小時・不另扣</small></button></div>
 <h2>月份</h2>
 <div class="months" id="months"></div>
 <div class="grid">
@@ -117,7 +117,7 @@ footer{font-size:13px;color:var(--mute);margin-top:28px}
 </style>
 <h2>計算明細</h2>
 <div class="tbl" id="tbl"></div>
-<footer>算法同年度表：時數 = 原上班天數 × 每日時數（一般 22、幹部 24）− 月輪與消防節 × 每日時數 − 請休類 × 14 − 外宿 × 12 − 補休 × 10；可報時數 = 時數 − 公務人員時數 − 固定扣時（一般 2、幹部 0）；超勤時數 = 可報時數 − 19000 ÷ 時薪（無條件進位）。實領最高 19,000 元。輸入只存在這台裝置的瀏覽器。</footer>
+<footer>算法同年度表：時數 = 原上班天數 × 每日時數（一般 22、幹部 20）− 月輪與消防節 × 每日時數 − 請休類 × 14 − 外宿 × 12 − 補休 × 10；可報時數 = 時數 − 公務人員時數 − 固定扣時（一般 2、幹部 0）；超勤時數 = 可報時數 − 19000 ÷ 時薪（無條件進位）。實領最高 19,000 元。輸入只存在這台裝置的瀏覽器。</footer>
 </main>
 
 <script>
@@ -132,7 +132,7 @@ const TYPES=[
   {k:'請休',d:14},{k:'身心',d:14},{k:'喪假',d:14},{k:'婚假',d:14},{k:'生理假',d:14},
   {k:'補休',d:10},{k:'外宿',d:12}
 ];
-const ROLE={n:{name:'一般同仁',h:22,extra:2},c:{name:'幹部',h:24,extra:0}};
+const ROLE={n:{name:'一般同仁',h:22,extra:2},c:{name:'幹部',h:20,extra:0}};
 const DEF={role:'n',month:1,rate:208,extraN:2,extraC:0,days:null,civil:null,cnt:{'月輪':3}};
 const KEY='otcalc-116';
 const $=id=>document.getElementById(id);
