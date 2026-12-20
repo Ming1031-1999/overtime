@@ -117,7 +117,7 @@ footer{font-size:13px;color:var(--mute);margin-top:28px}
 </style>
 <h2>計算明細</h2>
 <div class="tbl" id="tbl"></div>
-<footer>算法同年度表：時數 = 原上班天數 × 每日時數（一般 22、幹部 20）− 月輪與消防節 × 每日時數 − 請休類 × 14 − 外宿 × 12 − 補休 × 10；可報時數 = 時數 − 公務人員時數 − 固定扣時（一般 2、幹部 0）；超勤時數 = 可報時數 − 19000 ÷ 時薪（無條件進位）。實領最高 19,000 元。輸入只存在這台裝置的瀏覽器。</footer>
+<footer>算法同年度表：時數 =（原上班天數 − 請假天數）× 每日時數（一般 22、幹部 20）+ 請休類 × 8 + 補休 × 12 + 外宿 × 10（請假當天時數不分身分）；可報時數 = 時數 − 公務人員時數 − 固定扣時（一般 2、幹部 0）；超勤時數 = 可報時數 − 19000 ÷ 時薪（無條件進位）。實領最高 19,000 元。輸入只存在這台裝置的瀏覽器。</footer>
 </main>
 
 <script>
@@ -126,11 +126,11 @@ const D1=[16,14,16,15,16,15,16,15,15,16,15,15];
 const D2=[15,14,15,15,15,15,15,16,15,16,15,16];
 const CIVIL=[152,120,176,152,168,168,176,176,160,152,176,168];
 const CAP=19000;
-// d = 該假扣掉的時數；full = 整天不計
+// c = 請假當天計入的時數（不分身分）
 const TYPES=[
-  {k:'月輪',full:1},{k:'消防節',full:1},
-  {k:'請休',d:14},{k:'身心',d:14},{k:'喪假',d:14},{k:'婚假',d:14},{k:'生理假',d:14},
-  {k:'補休',d:10},{k:'外宿',d:12}
+  {k:'月輪',c:0},{k:'消防節',c:0},
+  {k:'請休',c:8},{k:'身心',c:8},{k:'喪假',c:8},{k:'婚假',c:8},{k:'生理假',c:8},
+  {k:'補休',c:12},{k:'外宿',c:10}
 ];
 const ROLE={n:{name:'一般同仁',h:22,extra:2},c:{name:'幹部',h:20,extra:0}};
 const DEF={role:'n',month:1,rate:208,extraN:2,extraC:0,days:null,civil:null,cnt:{'月輪':3}};
@@ -157,7 +157,7 @@ function sync(){
   $('dchips').innerHTML=opts.map(v=>`<button type="button" data-v="${v}">${v} 天</button>`).join('');
   $('days').value=st.days;$('civil').value=st.civil;$('rate').value=st.rate;$('extra').value=st[exKey()];
   for(const b of $('role').children)b.setAttribute('aria-pressed',b.dataset.v===st.role);
-  for(const t of TYPES){const cr=t.full?0:H()-t.d;document.querySelector(`.lv[data-k="${t.k}"] .t span`).textContent=cr?`當天算 ${cr} 小時`:'當天不計時數';}
+  for(const t of TYPES){const cr=t.c;document.querySelector(`.lv[data-k="${t.k}"] .t span`).textContent=cr?`當天算 ${cr} 小時`:'當天不計時數';}
 }
 function calc(){
   const h=H(),days=n(st.days),civil=n(st.civil),rate=n(st.rate),extra=n(st[exKey()]);
@@ -166,7 +166,7 @@ function calc(){
     const c=st.cnt[t.k]||0;
     const el=document.querySelector(`.lv[data-k="${t.k}"]`);
     el.querySelector('output').textContent=c;el.classList.toggle('on',c>0);
-    off+=c;part+=c*(t.full?0:h-t.d);
+    off+=c;part+=c*t.c;
     if(c)parts.push(`${t.k}${c}`);
   }
   const work=days-off;
